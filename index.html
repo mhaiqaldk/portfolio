@@ -337,7 +337,7 @@ const P = {
   'patungan':['shots/patungan','#F5C443','Patungan, splitting the bill by what you had'],
   'cuaca':['shots/cuaca','#4F8FDC','Cuaca, will it rain today?'],
 };
-const SHOTS_V = 2;   /* bump when project screenshots are replaced, so phones skip their cached copy */
+const SHOTS_V = 3;   /* bump when project screenshots are replaced, so phones skip their cached copy */
 const src = (k, size) => `assets/${P[k][0]}${size === 'sm' ? '-sm' : ''}.webp${P[k][0].startsWith('shots/') ? '?v=' + SHOTS_V : ''}`, col = k => P[k][1], cap = k => P[k][2];
 const phone = matchMedia('(max-width: 900px)').matches;
 const srcBg = k => src(k, phone ? 'sm' : '');     // big backgrounds: light version on phones
