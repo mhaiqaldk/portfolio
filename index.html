@@ -338,6 +338,7 @@ const P = {
   'patungan':['shots/patungan','#F5C443','Patungan, splitting the bill by what you had'],
   'cuaca':['shots/cuaca','#4F8FDC','Cuaca, will it rain today?'],
   'ketuk':['shots/ketuk','#E5412F','Ketuk, a tiny groovebox you can play'],
+  'reps':['shots/reps','#FF5A1F','Reps, today\'s workout at a glance'],
 };
 const SHOTS_V = 3;   /* bump when project screenshots are replaced, so phones skip their cached copy */
 const src = (k, size) => `assets/${P[k][0]}${size === 'sm' ? '-sm' : ''}.webp${P[k][0].startsWith('shots/') ? '?v=' + SHOTS_V : ''}`, col = k => P[k][1], cap = k => P[k][2];
@@ -354,7 +355,7 @@ const S = {
       {t:'IISMA scholar',d:'Fully funded exchange semester at Michigan State University, 2024.',img:'beach'},
       {t:'Team lead',d:'Led a KKN subunit and directed a 100+ audience theatre show.',img:'kkn-team'},
     ]},
-  projects:{num:'02',label:'Projects',sub:'Things I built',title:'Eight projects, from PDFs to RAG.',c:'#3D5BFF',hero:'docusmart',
+  projects:{num:'02',label:'Projects',sub:'Things I built',title:'Nine projects, from PDFs to RAG.',c:'#3D5BFF',hero:'docusmart',
     items:[
       {t:'DocuSmart',d:'PDF tools + AI document summaries with the Gemini API. Co-authored an IEEE-format paper on it.',img:'docusmart'},
       {t:'NovaCV',d:'AI resume builder: one master profile → tailored, ATS-friendly CVs on demand.',img:'novacv'},
@@ -362,6 +363,7 @@ const S = {
       {t:'RAG Lab',d:'Research demo: watch an AI cite its sources, or make things up, as it reads more documents.',img:'raglab'},
       {t:'Patungan',d:'Just for fun: snap the receipt, tap who had what, and get the fewest transfers to settle up.',img:'patungan'},
       {t:'Cuaca',d:'My daily weather app: BMKG forecasts for Indonesia, one plain sentence on when it will rain.',img:'cuaca'},
+      {t:'Reps',d:'My workout app: today\'s workout every morning, plus an iPhone Home Screen widget.',img:'reps'},
       {t:'Adaptive MIDI',d:'My thesis: a rule-based generator of therapeutic MIDI music, live on Streamlit.',img:'midi'},
       {t:'Unified Dashboard',d:'Node.js + Express backend for a collaborative student dashboard.'},
     ]},
@@ -664,6 +666,8 @@ function page(k){
        b:['A bill splitter for eating out with friends: everyone pays for what they actually had, in rupiah.','Snap the receipt and a vision model reads the items, through a server-only route so the API key never reaches the browser.','Tax and service are shared by what each person ordered, with largest-remainder rounding so the shares are whole rupiah and still add up to the exact total.','Settles up in as few transfers as possible, and the share link keeps the whole bill in the URL, so there is no backend or database.']},
       {n:'Cuaca',y:'2026 · Personal project, used daily',st:['Next.js','React','TypeScript','Tailwind','Supabase','Web Push','Vercel'],img:'cuaca',url:'https://cuaca-beta.vercel.app',
        b:['A phone-first weather app that answers one question: will it rain today, and when?','In Indonesia it uses BMKG\'s official forecast for your exact village, matched from GPS against all 83,000+ desa; elsewhere it uses global models from Open-Meteo.','Shows whether BMKG, ECMWF, ICON and GFS agree, and keeps a track record of which source was right from a daily "Was this right?" answer.','Morning alerts by web push (hot, cool or rain), sent by a daily cron, with all keys kept on the server.']},
+      {n:'Reps',y:'2026 · Personal project, used daily',st:['React','Vite','TypeScript','Tailwind','PWA','IndexedDB','Vercel'],img:'reps',url:'https://reps-flax-kappa.vercel.app',
+       b:['A home-screen workout app with one job: show me today\'s workout every morning, with sets, reps and weights, and a tick for each exercise.','Fits a 9-to-6 week: on tennis or run days, a swipe switch with an iPhone-style spring swaps in a short home workout instead.','Works offline: the plan and every tick are stored on the phone in IndexedDB, with no backend or account.','An iPhone Home Screen widget shows today\'s and tomorrow\'s workout at a glance, worked out from the same weekly plan.']},
       {n:'Adaptive MIDI Generator',y:'2024 · Undergraduate thesis',st:['Python','Streamlit','pretty_midi'],img:'midi',url:'https://adaptive-midi-generator.streamlit.app',
        b:['Generates therapeutic MIDI music across three presets: relaxation, motor synchronisation and cognitive stimulation.','Controls for tempo, rhythmic complexity and chords, with an interactive piano-roll view.']},
       {n:'Unified Dashboard',y:'Sep–Oct 2025 · Backend Developer',st:['Node.js','Express','React','Vite'],
