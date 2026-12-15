@@ -96,7 +96,7 @@
   body.selected .badge{opacity:0;transform:translateY(26px) scale(.94);pointer-events:none}
 
   .hello{font-size:15px;color:var(--muted);font-weight:500}
-  .identity h1{font-size:clamp(44px,5.2vw,86px);line-height:.93;margin-top:6px}
+  .identity h1{font-size:clamp(44px,5.2vw,86px);line-height:1.04;margin-top:6px}   /* room between the q of Haiqal and the k below it */
   .identity h1 span{color:var(--accent)}
   .tagline{margin-top:14px;font-size:16px;color:#DCD7CE;line-height:1.5;max-width:42ch}
   .status{position:relative;display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:5px 14px 5px 5px;border-radius:999px;background:#6D3BEF;color:#fff;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 6px 20px rgba(109,59,239,.4);align-self:flex-start;transition:transform .3s var(--ease),box-shadow .3s}
@@ -273,6 +273,9 @@
     .mod-head .sub{font-size:14px}
     .vid-card p{font-size:15px}
     .lb{padding:16px}
+    /* "View photo" on phones: the page stops scrolling and Back + caption sit at the bottom */
+    body.peek{overflow:hidden}
+    body.peek .photo-ctl{position:fixed;left:16px;right:16px;bottom:20px;z-index:5;margin:0;justify-content:center}
   }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition-duration:.01s!important} }
 </style>
@@ -574,8 +577,9 @@ cc.addEventListener('mouseleave', () => { clearTimeout(dwell); dwellOn = -1; });
 
 /* ---------- view photo (fade the glass away) ---------- */
 const peekBtn = $('#peekBtn'), peekLbl = $('#peekLbl');
-function enterPeek(){ body.classList.add('peek'); peekBtn.setAttribute('aria-pressed','true'); peekLbl.textContent = 'Back'; touched = true; }
-function exitPeek(){ body.classList.remove('peek'); peekBtn.setAttribute('aria-pressed','false'); peekLbl.textContent = 'View photo'; }
+let peekY = 0;   // phones lock scrolling while viewing the photo; remember where you were
+function enterPeek(){ peekY = document.scrollingElement.scrollTop; body.classList.add('peek'); peekBtn.setAttribute('aria-pressed','true'); peekLbl.textContent = 'Back'; touched = true; }
+function exitPeek(){ if (!body.classList.contains('peek')) return; body.classList.remove('peek'); document.scrollingElement.scrollTop = peekY; peekBtn.setAttribute('aria-pressed','false'); peekLbl.textContent = 'View photo'; }
 peekBtn.addEventListener('click', e => { e.stopPropagation(); body.classList.contains('peek') ? exitPeek() : enterPeek(); });
 document.addEventListener('click', e => { if (body.classList.contains('peek') && !e.target.closest('#peekBtn')) exitPeek(); });
 
@@ -629,6 +633,9 @@ expand.addEventListener('click', e => {
 });
 const vb = $('#vb'), vFrame = $('#vFrame'), vCap = $('#vCap');
 function openVid(k, id){
+  /* phones: Drive's embedded player is cramped and glitchy on a small screen, so open Drive's own player instead */
+  /* (a link click, because this page's own open() function hides window.open) */
+  if (matchMedia('(max-width: 900px)').matches){ const a = document.createElement('a'); a.href = `https://drive.google.com/file/d/${id}/view`; a.target = '_blank'; a.rel = 'noopener'; a.click(); return; }
   setAccent(col(k)); vCap.textContent = cap(k);
   vFrame.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${cap(k)}"></iframe>`;
   vb.classList.add('open'); $('#vbClose').focus({preventScroll:true});
