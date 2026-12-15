@@ -339,6 +339,7 @@ const P = {
   'cuaca':['shots/cuaca','#4F8FDC','Cuaca, will it rain today?'],
   'ketuk':['shots/ketuk','#E5412F','Ketuk, a tiny groovebox you can play'],
   'reps':['shots/reps','#FF5A1F','Reps, today\'s workout at a glance'],
+  'tebak':['shots/tebak','#205BDF','Tebak Cuaca, guess the city from its weather'],
 };
 const SHOTS_V = 3;   /* bump when project screenshots are replaced, so phones skip their cached copy */
 const src = (k, size) => `assets/${P[k][0]}${size === 'sm' ? '-sm' : ''}.webp${P[k][0].startsWith('shots/') ? '?v=' + SHOTS_V : ''}`, col = k => P[k][1], cap = k => P[k][2];
@@ -388,6 +389,7 @@ const S = {
   play:{num:'05',label:'Off the Clock',sub:'Band, theatre, videos & travels',wide:true,title:'What I do when I\'m not coding.',c:'#FF5A1F',hero:'culture-night',
     items:[
       {t:'Ketuk',d:'A tiny groovebox from my thesis rules. Tap to make a beat.',img:'ketuk'},
+      {t:'Tebak Cuaca',d:'A daily game: guess the Indonesian city from its real weather.',img:'tebak'},
       {t:'Travel',d:'New York, Chicago, Japan, Pisa, and counting.',img:'nyc-night'},
       {t:'Band',d:'Lead guitar and backing vocals in Rascal Teenagers.',img:'band'},
       {t:'Theatre',d:'Directed "Princess Rengganis and the Mythical Batik" at MSU.',img:'culture-night'},
@@ -712,6 +714,11 @@ function page(k){
       <p>A tiny groovebox you can play right now. Tap the pads to build a loop, pick a mood, and share it as a link. The moods and chords come from the rules in my thesis, Adaptive MIDI; every sound is made live in the browser with the Web Audio API.</p>
       <div class="btns">${link('https://ketuk-brown.vercel.app','Play it ↗')}${link('https://github.com/mhaiqaldk/ketuk','Code ↗',true)}</div>
       <div class="gallery">${ph('ketuk','shot')}</div></div>
+
+    <div class="block"><div class="meta">Game · Dec 2026</div><h3>Tebak Cuaca, guess the city</h3>
+      <p>A daily guessing game inside my weather app, Cuaca. Each day it shows one Indonesian city's real BMKG weather with the name hidden, and you get three guesses on a dot map of the country. Hints point you closer after each miss, everyone gets the same city, and you can share your score without spoiling it.</p>
+      <div class="btns">${link('https://cuaca-beta.vercel.app/tebak','Play today\'s ↗')}</div>
+      <div class="gallery">${ph('tebak','shot')}</div></div>
 
     <div class="block"><div class="meta">Stage · Fall 2024</div><h3>Princess Rengganis and the Mythical Batik</h3>
       <p>An interactive Javanese folk drama I directed for Indonesian Cultural Night at Michigan State, for an audience of 100+. Princess Rengganis of Mataram is told to find a husband; a stranger from Sriwijaya, Prince Arjuna, is the only one to pass her trials. When a curse drops her into a deep sleep, Arjuna sets out to find the mythical batik that can wake her, and the audience helps him solve the clues. I handled the script, casting, wardrobe and audio.</p>
