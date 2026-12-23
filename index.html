@@ -681,7 +681,7 @@ const link = (href, label, ghost) => `<a class="btn${ghost?' ghost':''}" href="$
 function page(k){
   const s = S[k], kick = `<span class="kicker">${s.num} — ${s.label}</span>`;
   if (k==='about') return `${kick}<h2>Hi, I'm <span>Haiqal.</span></h2>
-    <p class="lead">I'm a Computer Science graduate from Universitas Gadjah Mada with hands-on experience building responsive web apps in React and Next.js and integrating AI APIs. I spent a semester at Michigan State University as a government scholarship awardee, and I've led teams in community service and cultural events. Now I'm an AI Programmer at <a href="https://neuram.ai" target="_blank" rel="noopener">Neuram.ai</a>, an AI solutions company, and I still build side projects for fun.</p>
+    <p class="lead">I'm a Computer Science graduate from Universitas Gadjah Mada. I work on frontend features at <a href="https://neuram.ai" target="_blank" rel="noopener">Neuram.ai</a> and build small apps for fun. I also spent a semester at Michigan State University, where I directed a play.</p>
     <div class="grid">
       <div class="card"><div class="meta">Education</div><h3>UGM, B.Sc. CS</h3><p>International Undergraduate Program, 2022–2026 · GPA 3.43 / 4.00</p></div>
       <div class="card"><div class="meta">Exchange · Aug–Dec 2024</div><h3>IISMA @ MSU</h3><p>Half-funded government scholarship semester in East Lansing, Michigan.</p></div>
@@ -721,13 +721,13 @@ function page(k){
   if (k==='journey'){
     const J = [
       ['Dec 2026 – Present','AI Programmer · Neuram.ai','Cilandak, South Jakarta','Full-time, permanent role at Neuram.ai, an AI solutions company. I build frontend workflow features in TypeScript and React.',[],'https://neuram.ai','Visit Neuram.ai ↗'],
-      ['Dec 2025 – Jan 2026','Subunit Leader · KKN UGM','Poncol, Magetan, East Java','Led a subunit in UGM\'s rural development program: coordinating tasks, adapting to field conditions, and delivering digital-infrastructure initiatives, including the village enterprise\'s website.',['kkn-team','kkn-meeting','kkn-crew'],'https://website-bumdes-theta.vercel.app','See the BUMDes website ↗'],
+      ['Dec 2025 – Jan 2026','Subunit Leader · KKN UGM','Poncol, Magetan, East Java','Led a subunit in Poncol, Magetan and our digital programs, including a website for the village enterprise.',['kkn-team','kkn-meeting','kkn-crew'],'https://website-bumdes-theta.vercel.app','See the BUMDes website ↗'],
       ['Sep – Oct 2025','Backend Developer · Unified Dashboard','Jakarta (remote)','Node.js + Express backend for a collaborative student dashboard, in a 2-person monorepo team.',[]],
       ['Aug – Dec 2024','Director of Events & Co-Student Rep · IISMA','Michigan State University, USA','Directed the interactive cultural drama "Princess Rengganis and the Mythical Batik" for 100+ people, from script and casting to wardrobe and audio, and represented the Indonesian cohort.',['msu-grad','iisma-cohort','culture-night']],
       ['May – Dec 2023','Researcher, then First Commission Staff · DPM KM FMIPA UGM','Yogyakarta','Represented Computer Science on a Special Review Team, then tracked and reported fund usage for each Computer Science program event in Excel.',[]],
       ['Mar 2020 – Apr 2022','Co-Head of Content Writing · WITH YOUTH.ID','Jakarta (remote)','Co-led editorial reviews and planning for mental-health advocacy content, reviewing drafts from a team of writers.',[]],
     ];
-    return `${kick}<h2>Where I've <span>been.</span></h2><p class="lead">Experience, leadership and the places that shaped how I work with people.</p>
+    return `${kick}<h2>Where I've <span>been.</span></h2><p class="lead">Where I've worked, studied and helped out.</p>
       <div class="timeline">${J.map(j=>`<div class="card"><div class="meta">${j[0]} · ${j[2]}</div><h3>${j[1]}</h3><p>${j[3]}</p>
         ${j[4].length?`<div class="gallery">${j[4].map(x=>ph(x)).join('')}</div>`:''}
         ${j[5]?`<div class="btns">${link(j[5],j[6])}</div>`:''}</div>`).join('')}</div>`;
@@ -743,7 +743,7 @@ function page(k){
     </div>`;
 
   if (k==='play') return `${kick}<h2>Off the <span>clock.</span></h2>
-    <p class="lead">The things that keep me curious outside of work: little toys and games I build for fun, making music, putting on shows, filming, and seeing new places.</p>
+    <p class="lead">What I do when I'm not working: little toys and games, making music, putting on shows, filming and seeing new places.</p>
 
     <div class="block"><div class="meta">Toy · Dec 2026</div><h3>Ketuk, tap a beat</h3>
       <p>A tiny groovebox you can play right now. Tap the pads to build a loop, pick a mood, and share it as a link. The moods and chords come from the rules in my thesis, Adaptive MIDI; every sound is made live in the browser with the Web Audio API.</p>
@@ -761,7 +761,7 @@ function page(k){
       <div class="gallery">${ph('culture-night')}${ph('backstage')}</div></div>
 
     <div class="block"><div class="meta">Music</div><h3>Rascal Teenagers</h3>
-      <p>I played lead guitar and sang backing vocals in Rascal Teenagers. Being in a band taught me a lot about rehearsing as a team, staying in sync, and keeping my nerve in front of a crowd.</p>
+      <p>I played lead guitar and sang backing vocals in Rascal Teenagers.</p>
       <div class="gallery">${ph('band')}</div></div>
 
     <div class="block"><div class="meta">Video</div><h3>Behind the camera</h3>
@@ -775,7 +775,7 @@ function page(k){
       <div class="gallery">${ph('filming')}</div></div>
 
     <div class="block"><div class="meta">IISMA · Michigan State, 2024</div><h3>A semester in East Lansing</h3>
-      <p>Game days at Spartan Stadium, the homecoming parade with the Indonesian students, a first snowfall, and a cohort that became family.</p>
+      <p>Game days at Spartan Stadium, the homecoming parade with the Indonesian students and my first snowfall.</p>
       <div class="gallery">${['beach','stadium','parade-banner','parade-selfie','iisma-cohort','spartan','snowman','msu-cert'].map(x=>ph(x)).join('')}</div></div>
 
     <div class="block"><div class="meta">Travel</div><h3>Places I've been</h3>
