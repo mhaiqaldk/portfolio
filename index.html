@@ -363,7 +363,7 @@ const P = {
   'reps':['shots/reps','#FF5A1F','Reps, today\'s workout at a glance'],
   'tebak':['shots/tebak','#205BDF','Tebak Cuaca, guess the city from its weather'],
 };
-const SHOTS_V = 4;   /* bump when project screenshots are replaced, so phones skip their cached copy */
+const SHOTS_V = 5;   /* bump when project screenshots are replaced, so phones skip their cached copy */
 const src = (k, size) => `assets/${P[k][0]}${size === 'sm' ? '-sm' : ''}.webp${P[k][0].startsWith('shots/') ? '?v=' + SHOTS_V : ''}`, col = k => P[k][1], cap = k => P[k][2];
 const phone = matchMedia('(max-width: 900px)').matches;
 const srcBg = k => src(k, phone ? 'sm' : '');     // big backgrounds: light version on phones
