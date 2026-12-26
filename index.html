@@ -772,7 +772,7 @@ function page(k){
        b:['Built the backend for a collaborative student dashboard to manage user data.','2-person team in a monorepo, connecting the API to a React/Vite frontend.']},
     ];
     return `${kick}<h2>Things I <span>built.</span></h2><p class="lead">A mix of front-end, backend and AI work, most of it live and clickable.</p>
-      <div class="btns">${link('https://github.com/mhaiqaldk','All code on GitHub ↗',true)}</div>
+      <div class="btns">${link('https://github.com/mhaiqaldk','More code on GitHub ↗',true)}</div>
       <div style="display:grid;gap:18px;margin-top:32px">${L.map(p=>`
         <div class="card proj"${p.id?` id="p-${p.id}"`:''}>${p.visual?p.visual:p.img?ph(p.img):'<div class="soon">Screenshot coming soon</div>'}
           <div><div class="meta">${p.y}</div><h3>${p.n}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>${tags(p.st)}
