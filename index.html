@@ -224,6 +224,40 @@
   .proj .ph{aspect-ratio:4/3;cursor:zoom-in}
   .proj .ph::after{display:none}
   .soon{aspect-ratio:4/3;border-radius:18px;display:grid;place-items:center;color:var(--muted);font-size:13px;background:repeating-linear-gradient(45deg,var(--surface),var(--surface) 12px,var(--surface2) 12px,var(--surface2) 24px)}
+  /* case study: a project card that expands in place */
+  .proj[id]{scroll-margin-top:84px}
+  .case{grid-column:1/-1}
+  .case summary{list-style:none;cursor:pointer;width:fit-content;margin-left:calc((100% - 26px) * .5349 + 26px)}  /* lines up with the text column */
+  .case summary::-webkit-details-marker{display:none}
+  .case .shut,.case[open] .see{display:none}
+  .case[open] .shut{display:inline}
+  .case-body{margin-top:26px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:30px 40px}
+  .case-body .full{grid-column:1/-1}
+  .case-body h4{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;line-height:1.2;margin-bottom:8px}
+  .case-body p{max-width:64ch}
+  .case-body ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:4px}
+  .case-body ol b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+  .chat{display:grid;gap:8px;margin:4px 0 10px}
+  .card .chat p{padding:10px 14px;border-radius:16px;width:fit-content;max-width:92%;color:var(--text)}
+  .chat .q{background:var(--surface2);justify-self:end}
+  .chat .a{border:1px solid var(--line)}
+  .chat b{display:block;font-size:12px;color:var(--muted)}
+
+  /* Tanya's diagram: plain HTML, so the words stay sharp on phones */
+  .flow{margin:0;border-radius:18px;padding:24px 18px;background:radial-gradient(90% 80% at 50% 45%,color-mix(in srgb,var(--accent) 26%,var(--surface2)),var(--surface2));display:grid;justify-items:center;text-align:center;font-size:14px;line-height:1.35}
+  .flow .n{padding:10px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--glass-line);box-shadow:0 10px 24px rgba(12,8,20,.35);color:var(--muted)}
+  .flow .n b{display:block;font-size:16px;color:var(--text)}
+  .flow .n.me{background:var(--accent);border-color:transparent}
+  .flow .n.me b{color:var(--on);font-size:18px}
+  .flow .n.me{color:var(--on)}
+  .flow .w{position:relative;width:2px;height:26px;background:var(--muted)}
+  .flow .w.lock{height:50px}
+  .flow .w span{position:absolute;left:14px;top:50%;translate:0 -50%;white-space:nowrap;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text)}
+  .flow .w svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .flow .fork{width:50%;height:18px;border:2px solid var(--muted);border-bottom:0;border-radius:12px 12px 0 0}
+  .flow .two{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .flow .two .n{padding:10px 8px}
+  .flow .cap{display:inline-block;margin-top:7px;padding:3px 10px;border-radius:999px;background:var(--text);color:var(--bg);font-size:12px;font-weight:700}
   .timeline{margin-top:32px;border-left:2px solid var(--line);padding-left:30px;display:grid;gap:22px}
   .timeline .card{position:relative}
   .timeline .card::before{content:"";position:absolute;left:-41px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid var(--bg)}
@@ -271,6 +305,8 @@
     .items{grid-template-columns:1fr}
     .bg-shade{background:linear-gradient(0deg,rgba(10,9,14,.75),rgba(10,9,14,.35))}
     .proj{grid-template-columns:1fr}
+    .case summary{margin-left:0}
+    .case-body,.case-body ol{grid-template-columns:minmax(0,1fr)}
     .ph.land{grid-column:auto}
     .gallery{grid-template-columns:repeat(2,1fr)}
     .x-inner{padding:0 18px 90px}
@@ -378,8 +414,9 @@ const S = {
       {t:'IISMA scholar',d:'Half-funded exchange semester at Michigan State University, 2024.',img:'beach'},
       {t:'Team lead',d:'Led a KKN subunit and directed a 100+ audience theatre show.',img:'kkn-team'},
     ]},
-  projects:{num:'02',label:'Projects',sub:'Things I built',title:'Nine projects, from PDFs to RAG.',c:'#3D5BFF',hero:'docusmart',
+  projects:{num:'02',label:'Projects',sub:'Things I built',title:'Ten projects, from PDFs to MCP.',c:'#3D5BFF',hero:'docusmart',
     items:[
+      {t:'Tanya',d:'Lets Claude answer questions from my own apps. It gets spending totals, never shop names.',img:'cuaca'},
       {t:'DocuSmart',d:'PDF tools + AI document summaries through OpenRouter. Co-authored an IEEE-format paper on it.',img:'docusmart'},
       {t:'NovaCV',d:'CV builder: save your work history once, export a clean CV, and let AI draft the cover letter.',img:'novacv'},
       {t:'BUMDes Website',d:'Official site for a village-owned enterprise in Poncol, Magetan, built during KKN.',img:'bumdes'},
@@ -678,6 +715,28 @@ const vid = (k, id, desc) => `<div class="vid-card"><figure class="ph vid" data-
 const tags = a => `<div class="tags">${a.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
 const link = (href, label, ghost) => `<a class="btn${ghost?' ghost':''}" href="${href}" target="_blank" rel="noopener">${label}</a>`;
 
+/* Tanya: diagram and case study (example amounts are made up) */
+const TANYA_FLOW = `<figure class="flow" role="img" aria-label="You ask Claude a question. Claude asks Tanya, which only accepts my sign-in. Tanya gets weather from Cuaca and spending totals, never single payments, from Jajan.">
+  <div class="n">You ask a question</div><div class="w"></div>
+  <div class="n"><b>Claude</b></div>
+  <div class="w lock"><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>my sign-in only</span></div>
+  <div class="n me"><b>Tanya</b></div><div class="w" style="height:14px"></div><div class="fork"></div>
+  <div class="two"><div class="n"><b>Cuaca</b>weather</div><div class="n"><b>Jajan</b>spending<br><span class="cap">totals only</span></div></div>
+</figure>`;
+const TANYA_CASE = `
+  <section><h4>The problem</h4><p>My spending tracker reads my bank's emails. I wanted to ask Claude about it without handing over every payment.</p></section>
+  <section><h4>What it does</h4>
+    <div class="chat"><p class="q"><b>Me</b>How much did I spend on food this month?</p><p class="a"><b>Claude</b>Rp600.000 on food so far, out of Rp1.500.000 in total.</p></div>
+    <p class="muted">Example only. These amounts are made up.</p></section>
+  <section class="full"><h4>Three decisions that mattered</h4><ol>
+    <li><b>Code does the maths</b>Claude gets finished totals, so it never has to add up payments itself.</li>
+    <li><b>The database sets the limit</b>Claude's sign-in can only ask for totals. Reading single payments is blocked in the database, not just in the app.</li>
+    <li><b>No guessing</b>Ask for a place in the wrong region and it says it can't find it, instead of giving another town's weather.</li></ol></section>
+  <section><h4>What the review found</h4><p>Before the fix, my app only showed totals, but the sign-in behind it could reach more than that. I moved the adding-up into the database and blocked direct reads the same day. The limit was then checked on the live database.</p></section>
+  <section><h4>How I test it</h4><p>A table of 20 test questions says what must be true of each answer, including typos, future dates and missing sign-ins. I run it after changes.</p></section>
+  <section><h4>What I learned</h4><p>Hiding data in the app isn't enough. The limit belongs where the data lives.</p></section>
+  <section><h4>How it was built</h4><p>I built Tanya with Claude Code. I chose what it may share and tested it with my own accounts; Claude wrote most of the code and ran the security review.</p></section>`;
+
 function page(k){
   const s = S[k], kick = `<span class="kicker">${s.num} — ${s.label}</span>`;
   if (k==='about') return `${kick}<h2>Hi, I'm <span>Haiqal.</span></h2>
@@ -691,6 +750,8 @@ function page(k){
 
   if (k==='projects'){
     const L = [
+      {id:'tanya',n:'Tanya',y:'2026 · Personal project',st:['Next.js','TypeScript','MCP','OAuth','Supabase','Zod','Vitest'],visual:TANYA_FLOW,more:TANYA_CASE,note:'Private, because it reads my own data. That\'s why there\'s no live link.',
+       b:['Lets Claude answer questions from my own apps, like "How much did I spend this month?"','It\'s an MCP server: a small, standard doorway that lets an AI app use tools you choose.','Two read-only tools: weather from Cuaca, my weather app, and spending totals from Jajan, my private spending tracker.','Claude gets totals, never shop names or a list of payments. The database enforces that too.']},
       {n:'DocuSmart',y:'2025–2026 · Full Stack Developer',st:['Next.js','React','TypeScript','Tailwind','OpenRouter','Tavily','Docker'],img:'docusmart',url:'https://docusmart.vercel.app',code:'https://github.com/mhaiqaldk/docusmart',
        b:['Mobile-friendly web app with PDF tools (merge, convert) and AI-powered document summaries.','Upload a CV as a PDF and get its name, location and work experience back as structured JSON, using an LLM through OpenRouter.','Searches recent news for any area you pick (tech, AI, finance and more) with the Tavily API.','Co-authored an IEEE-format paper on how the system integrates the language model.']},
       {n:'NovaCV',y:'2026 · Software Engineer',st:['Next.js','React','TypeScript','Tailwind','OpenRouter','Vercel'],img:'novacv',url:'https://nova-cv-three.vercel.app',
@@ -713,9 +774,10 @@ function page(k){
     return `${kick}<h2>Things I <span>built.</span></h2><p class="lead">A mix of front-end, backend and AI work, most of it live and clickable.</p>
       <div class="btns">${link('https://github.com/mhaiqaldk','All code on GitHub ↗',true)}</div>
       <div style="display:grid;gap:18px;margin-top:32px">${L.map(p=>`
-        <div class="card proj">${p.img?ph(p.img):'<div class="soon">Screenshot coming soon</div>'}
+        <div class="card proj"${p.id?` id="p-${p.id}"`:''}>${p.visual?p.visual:p.img?ph(p.img):'<div class="soon">Screenshot coming soon</div>'}
           <div><div class="meta">${p.y}</div><h3>${p.n}</h3><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>${tags(p.st)}
-          ${p.url||p.code?`<div class="btns">${p.url?link(p.url,'Open live app ↗'):''}${p.code?link(p.code,'View code ↗',true):''}</div>`:''}${p.note?`<p class="muted" style="font-size:14px;margin-top:10px">${p.note}</p>`:''}</div></div>`).join('')}</div>`;
+          ${p.url||p.code?`<div class="btns">${p.url?link(p.url,'Open live app ↗'):''}${p.code?link(p.code,'View code ↗',true):''}</div>`:''}${p.note?`<p class="muted" style="font-size:14px;margin-top:10px">${p.note}</p>`:''}</div>
+          ${p.more?`<details class="case" data-case="${p.id}"><summary class="btn"><span class="see">Read the case study</span><span class="shut">Close the case study</span></summary><div class="case-body">${p.more}</div></details>`:''}</div>`).join('')}</div>`;
   }
 
   if (k==='journey'){
@@ -801,12 +863,22 @@ addEventListener('load', () => KEYS.forEach(k => { const i = firstImg(k); if (i)
 startShuffle(2500);   // a moment of the clean glow first, then the photos start
 
 /* deep links: …/#projects opens straight to Projects */
+const CASES = {tanya:'projects'};   // …/#tanya opens Projects with that case study expanded
+function showCase(c){
+  const d = xInner.querySelector(`[data-case="${c}"]`); if (!d) return;
+  d.open = true; d.closest('.proj').scrollIntoView({block:'start'});
+}
+/* the address follows the case study, so "Copy link" shares it (toggle doesn't bubble, hence capture) */
+xInner.addEventListener('toggle', e => {
+  const c = e.target.dataset.case; if (!c || !isOpen) return;
+  history.replaceState(null, '', '#' + (e.target.open ? c : CASES[c]));
+}, true);
 function openFromHash(){
-  const k = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase(), c = CASES[h] ? h : null, k = c ? CASES[c] : h;
   if (!S[k]){ if (isOpen && !location.hash) close(); return; }
-  if (isOpen) return;
+  if (isOpen){ if (c) showCase(c); return; }
   if (sel !== k) select(k);
-  setTimeout(() => open(k, modOf(k)), sel === k ? 560 : 0);
+  setTimeout(() => { open(k, modOf(k)); if (c) showCase(c); }, sel === k ? 560 : 0);
 }
 addEventListener('hashchange', openFromHash);
 if (location.hash) openFromHash();
